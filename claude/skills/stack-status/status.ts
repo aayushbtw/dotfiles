@@ -12,6 +12,7 @@ interface Stack {
   forbidden: Record<string, string>;
   files: Record<string, string>;
   viteConfig: string[];
+  testViteConfig: string[];
   cloudflareConfig: string[];
   global: string[];
   scripts: Record<string, string>;
@@ -155,9 +156,18 @@ function audit(name: string, repoPath: string): Report {
   const lockfile = path.join(dir, "pnpm-lock.yaml");
   const lock = existsSync(lockfile) ? readFileSync(lockfile, "utf8") : "";
   for (const exclude of ageExcludes) {
-    const at = exclude.lastIndexOf("@");
-    if (at > 0 && !lock.includes(`\n  ${exclude}:`) && !lock.includes(`\n  '${exclude}'`) && !lock.includes(`\n  ${exclude}(`)) {
-      flag(`age:${exclude}`, `pnpm-workspace.yaml: stale minimumReleaseAgeExclude ${exclude} (not in lockfile)`);
+    const at = exclude.indexOf("@", 1);
+    if (at < 0) {
+      continue;
+    }
+    const name = exclude.slice(0, at);
+    const stale = exclude
+      .slice(at + 1)
+      .split("||")
+      .map((v) => `${name}@${v.trim()}`)
+      .filter((key) => !lock.includes(`\n  ${key}:`) && !lock.includes(`\n  '${key}'`) && !lock.includes(`\n  ${key}(`));
+    if (stale.length > 0) {
+      flag(`age:${exclude}`, `pnpm-workspace.yaml: stale minimumReleaseAgeExclude ${stale.join(", ")} (not in lockfile)`);
     }
   }
 
@@ -239,6 +249,13 @@ function audit(name: string, repoPath: string): Report {
   for (const needle of stack.viteConfig) {
     if (!config.includes(needle)) {
       flag(needle, `vite.config.ts: missing ${needle}`);
+    }
+  }
+  if (git(dir, "ls-files", "*.test.ts", "*.test.tsx", "*.spec.ts", "*.spec.tsx")) {
+    for (const needle of stack.testViteConfig) {
+      if (!config.includes(needle)) {
+        flag(needle, `vite.config.ts: has tests but misses ${needle}`);
+      }
     }
   }
 

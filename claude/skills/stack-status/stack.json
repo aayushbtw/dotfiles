@@ -22,28 +22,28 @@
     }
   },
   "packages": {
-    "vite-plus": "1.1.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.1.0",
-    "ultracite": "7.12.4",
+    "vite-plus": "1.10.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+    "ultracite": "8.3.2",
     "typescript": "7.0.2",
-    "@types/node": "26.6.4",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "@types/react": "19.3.0",
+    "@types/node": "26.6.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@tanstack/react-start": "1.169.2",
-    "@tanstack/react-router": "1.170.44",
-    "@tanstack/react-query": "5.104.1",
-    "@tanstack/highlight": "1.0.0",
-    "@tanstack/markdown": "1.0.0",
-    "@tanstack/intent": "0.5.5",
-    "@stylexjs/stylex": "0.19.1",
-    "@stylexjs/unplugin": "0.19.1",
-    "@vitejs/plugin-react": "6.1.2",
-    "@base-ui/react": "1.8.0",
-    "@cloudflare/vite-plugin": "2.0.0-beta.sha-52b0dc0e9",
-    "cf": "1.0.0-beta.12",
-    "zod": "4.6.5"
+    "@tanstack/react-start": "1.170.1",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-query": "5.108.7",
+    "@tanstack/highlight": "1.2.12",
+    "@tanstack/markdown": "1.2.1",
+    "@tanstack/intent": "0.5.7",
+    "@stylexjs/stylex": "0.19.2",
+    "@stylexjs/unplugin": "0.19.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "@base-ui/react": "1.9.0",
+    "@cloudflare/vite-plugin": "2.0.2",
+    "cf": "1.0.0",
+    "zod": "4.6.7"
   },
   "pnpm": "12.4.2",
   "forbidden": {
@@ -65,12 +65,16 @@
     "ultracite/oxlint/anti-slop",
     "vite-plus/oxlint-plugin",
     "typeAware: true",
+    "typeCheck: true",
     "\"func-style\"",
     "\"no-use-before-define\"",
     "\"react/function-component-definition\"",
     "\"jsx-a11y/label-has-associated-control\"",
     "\"typescript/only-throw-error\"",
     "\"vite-plus/prefer-vite-plus-imports\""
+  ],
+  "testViteConfig": [
+    "ultracite/oxlint/vitest"
   ],
   "scripts": {
     "check": "vp check",
@@ -79,10 +83,23 @@
   "exceptions": {
     "netigen-v2": {
       "typescript": "effect-tsgo patches TS 6 (see `prepare` script); TS 7 comes from @typescript/native",
-      "vite-plus": "1.1.0 bundles oxlint 1.87; @effect/tsgo 0.48.1 patches oxlint ≤1.86 only. Bump when tsgo supports 1.87",
-      "vite": "tied to vite-plus (see above)",
-      "ultracite": "7.12.4 configures rules only oxlint 1.87 has; tied to vite-plus (see above)",
-      "files:.vscode/settings.json": "tsdk points at @typescript/native/bin; node_modules/typescript is the patched TS 6"
+      "files:.vscode/settings.json": "tsdk points at @typescript/native/bin; node_modules/typescript is the patched TS 6",
+      "react": "React 19.3 looped forever on hydration; stays on 19.2 (AGENTS.md)",
+      "react-dom": "pinned with react on 19.2",
+      "@types/react": "pinned with react on 19.2",
+      "@types/react-dom": "pinned with react on 19.2"
+    },
+    "constella": {
+      "script:check": "site#generate must run before vp check (registry is generated)",
+      "script:fix": "site#generate must run before vp check --fix"
+    },
+    "octo": {
+      "ultracite/oxlint/react": "Hono API, no React or TanStack (5fd10cd dropped those presets)",
+      "ultracite/oxlint/tanstack": "Hono API, no React or TanStack (5fd10cd dropped those presets)",
+      "\"no-use-before-define\"": "Hono API, no React or TanStack (5fd10cd dropped those presets)",
+      "\"react/function-component-definition\"": "Hono API, no React or TanStack (5fd10cd dropped those presets)",
+      "\"jsx-a11y/label-has-associated-control\"": "Hono API, no React or TanStack (5fd10cd dropped those presets)",
+      "\"typescript/only-throw-error\"": "Hono API, no React or TanStack (5fd10cd dropped those presets)"
     }
   },
   "cloudflareConfig": [
