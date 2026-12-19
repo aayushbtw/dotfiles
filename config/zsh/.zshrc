@@ -12,6 +12,11 @@ fi
 
 (( $+commands[bat] )) && alias cat='bat'
 
+if (( $+commands[bast] )); then
+  alias s='bast'
+  (( $+functions[compdef] )) && source <(bast completion zsh)
+fi
+
 # Apps
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
