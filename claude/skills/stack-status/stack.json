@@ -13,7 +13,7 @@
       "kind": "apps/site (Cloudflare) + packages/ui (shadcn registry)"
     },
     "netigen-v2": {
-      "path": "~/netision/netigen-v2",
+      "path": "~/github/netigen/app",
       "kind": "company app, Nitro (no Cloudflare). Conventions only, never a dependency on a personal package."
     },
     "octo": {
@@ -22,27 +22,27 @@
     }
   },
   "packages": {
-    "vite-plus": "1.10.0",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-    "ultracite": "8.3.2",
-    "typescript": "7.0.2",
-    "@types/node": "26.6.11",
+    "vite-plus": "1.11.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "ultracite": "8.4.0",
+    "typescript": "7.1.2",
+    "@types/node": "26.6.12",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@tanstack/react-start": "1.170.1",
     "@tanstack/react-router": "1.171.0",
-    "@tanstack/react-query": "5.108.7",
+    "@tanstack/react-query": "5.108.9",
     "@tanstack/highlight": "1.2.12",
-    "@tanstack/markdown": "1.2.1",
+    "@tanstack/markdown": "1.2.3",
     "@tanstack/intent": "0.5.7",
     "@stylexjs/stylex": "0.19.2",
     "@stylexjs/unplugin": "0.19.2",
     "@vitejs/plugin-react": "6.3.1",
-    "@base-ui/react": "1.9.0",
-    "@cloudflare/vite-plugin": "2.0.2",
-    "cf": "1.0.0",
+    "@base-ui/react": "1.10.0",
+    "@cloudflare/vite-plugin": "2.2.0",
+    "cf": "1.2.0",
     "zod": "4.6.7"
   },
   "pnpm": "12.4.2",
