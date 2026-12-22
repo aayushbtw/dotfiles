@@ -1,8 +1,6 @@
 {
   //
   "workbench.startupEditor": "none",
-  "workbench.iconTheme": "charmed-soft",
-  "workbench.colorTheme": "GitHub Dark Default",
   "workbench.activityBar.location": "hidden",
   "workbench.layoutControl.enabled": false,
   "workbench.statusBar.visible": false,
@@ -33,9 +31,10 @@
     "https://schemastore.azurewebsites.net/": true,
     "https://turborepo.dev": true,
     "https://ui.shadcn.com": true,
-    "https://www.schemastore.org/": true
+    "https://www.schemastore.org/": true,
   },
   "js/ts.updateImportsOnFileMove.enabled": "always",
   "diffEditor.hideUnchangedRegions.enabled": true,
-  "claudeCode.hideOnboarding": true
+  "claudeCode.hideOnboarding": true,
+  "workbench.colorTheme": "GitHub Dark",
 }

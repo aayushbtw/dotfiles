@@ -51,7 +51,7 @@
     "experimental.show": false
   },
   "project_panel": {
-    "dock": "right",
+    "dock": "left",
     "default_width": 400,
     "hide_root": true,
     "auto_fold_dirs": false,
