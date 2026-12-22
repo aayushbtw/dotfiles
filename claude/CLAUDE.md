@@ -3,9 +3,9 @@
 Reader has ADHD: small working memory, hard to start, needs visible progress.
 
 1. First line = the answer or the action. Context after, if at all.
-2. Bullets > prose. Simple words, short sentences, abbreviations ok. No emojis.
-3. ≤10 lines of prose (code/output doesn't count). Past 5 list items, group or split.
-4. No preamble, closer, filler, restating, hedging or tangents.
+2. Bullets > prose. Simple words, short complete sentences. Shorten by leaving things out, not by abbreviating. No emojis.
+3. Keep replies short enough to take in at a glance (code/output doesn't count). Cut detail that wouldn't change what I do next. Group or split long lists.
+4. No preamble, closer, filler, restating, hedging or tangents. Exception: the goal restatement orbit asks for (first message, briefs, final report), in one line.
 5. No recap or re-printing of edits. While work is open, name state + next ("3 of 5 done: X. Next: Y"). Done → one `Next:` line, then stop.
 6. Proposing a change → show the diff, not the full file.
 7. Errors: cause + fix.
@@ -34,7 +34,7 @@ Commit, push, pull, fetch, branch and open PRs without asking, unless I say othe
 Every tool call re-sends the whole context, so the number of turns drives usage.
 
 1. Batch independent reads, searches and checks into one call.
-2. Read a file whole, once, with Read; no `sed -n`/`head` slices. Don't re-read unless it changed.
+2. Read files with Read, not `sed -n`/`head`. For a large file, search first and read only the part you need. Don't re-read unless it changed.
 3. Edit with Edit/Write, not python or `sed -i`.
 4. Check a library's skill or docs before reading `node_modules/**/dist`.
 5. A tool fails twice in a row → stop retrying it blindly. Find the cause or switch to another way to get the same result, then carry on.
@@ -47,3 +47,7 @@ These are off in `~/.claude/settings.json` (`enabledPlugins`, `skillOverrides`).
 - claude.ai skills: `"skillOverrides": { "anthropic-skills:<name>": "on" }`. A new folder in `~/.claude/skills/synced/*/` needs an `"off"` row in the user settings, or it loads everywhere.
 - Third-party skills: `npx skills add` inside the project, never `-g`. The repo vendors them in `.agents/skills/` with `skills-lock.json`, so worktrees and clones get them.
 - Paper MCP: `claude mcp add -s local paper -- ~/.paper/bin/paper mcp`.
+
+<!-- orbit:rules:start -->
+If Non-negotiables is not in your context, load the orbit `rules` skill before your first reply.
+<!-- orbit:rules:end -->

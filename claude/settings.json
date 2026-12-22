@@ -53,16 +53,15 @@
           {
             "type": "command",
             "command": "sh \"$HOME/.claude/hooks/orbit-sync/hook.sh\" >/dev/null 2>&1 || true",
-            "async": true,
-            "timeout": 60
+            "timeout": 60,
+            "async": true
           }
         ]
       }
     ]
   },
   "enabledPlugins": {
-    "cloudflare@cloudflare": false,
-    "orbit@orbit": true
+    "cloudflare@cloudflare": false
   },
   "extraKnownMarketplaces": {
     "cloudflare": {
