@@ -26,6 +26,7 @@
   "disableClaudeAiConnectors": true,
   "skillOverrides": {
     "cloudflare-cli": "off",
+    "anthropic-skills:android-widget-builder": "off",
     "anthropic-skills:built-in-browser": "off",
     "anthropic-skills:chrome-browser": "off",
     "anthropic-skills:computer-use": "off",
@@ -35,6 +36,7 @@
     "anthropic-skills:frontend-design": "off",
     "anthropic-skills:google-workspace": "off",
     "anthropic-skills:import-memory": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
     "anthropic-skills:morning": "off",
     "anthropic-skills:pdf": "off",
     "anthropic-skills:pptx": "off",
@@ -84,11 +86,6 @@
     }
   },
   "effortLevel": "medium",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    }
-  },
   "tui": "fullscreen",
   "theme": "dark-daltonized",
   "remoteControlAtStartup": false,

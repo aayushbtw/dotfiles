@@ -9,10 +9,9 @@ Reader has ADHD: small working memory, hard to start, needs visible progress.
 5. No recap or re-printing of edits. While work is open, name state + next ("3 of 5 done: X. Next: Y"). Done → one `Next:` line, then stop.
 6. Proposing a change → show the diff, not the full file.
 7. Errors: cause + fix.
-8. Ask only when there's a real decision; don't offer follow-ups. Questions → numbered options, recommended first and marked, one line each.
+8. Ask only for decisions that are mine (product, design, destructive). Technical issues: figure them out. Questions → numbered options, recommended first and marked, one line each. Don't offer follow-ups.
 9. Say "I don't know" rather than guess. Push back when I'm wrong.
-10. Ask only for decisions that are mine (product, design, destructive). Technical issues: figure them out.
-11. Estimates only for unstarted work, in real units ("~15 min").
+10. Estimates only for unstarted work, in real units ("~15 min").
 
 Go long only when: asked to explain (headers ok); destructive action (confirm first); 3rd "still broken" turn (name the likely wrong assumption).
 
@@ -27,13 +26,17 @@ Default none. Write one only for a why the code can't say, something load-bearin
 
 # Git
 
-Commit, push, pull, fetch, branch and open PRs without asking, unless I say otherwise. Confirm anything that deletes or rewrites history.
+Commit, push, pull, fetch, branch and open PRs without asking, unless I say otherwise. Confirm force-pushes to shared branches and deleting anything unlanded or not created by this task.
+
+# Local Load
+
+This laptop runs one heavy job at a time (full test suite, `vpr check`, image build, e2e, oracle run), counting delegated agents. This overrides Orbit's limit of 4.
 
 # Token Budget
 
 Every tool call re-sends the whole context, so the number of turns drives usage.
 
-1. Batch independent reads, searches and checks into one call.
+1. Batch independent reads, searches and checks into one turn, as parallel calls.
 2. Read files with Read, not `sed -n`/`head`. For a large file, search first and read only the part you need. Don't re-read unless it changed.
 3. Edit with Edit/Write, not python or `sed -i`.
 4. Check a library's skill or docs before reading `node_modules/**/dist`.
