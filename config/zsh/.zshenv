@@ -12,6 +12,3 @@ fi
 
 # Vite+ bin (https://viteplus.dev)
 . "$HOME/.config/vite-plus/env"
-
-# Blood toolchain (https://blood-lang.org)
-path=("$HOME/.blood/bin" $path)
